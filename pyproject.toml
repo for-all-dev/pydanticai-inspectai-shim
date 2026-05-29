@@ -1,0 +1,34 @@
+[project]
+name = "pydanticai-inspectai-shim"
+version = "0.1.0"
+description = "Drop-in shim that converts pydantic-ai agent runs into inspect-ai .eval logs"
+readme = "README.md"
+authors = [
+    { name = "Quinn Dougherty", email = "quinn@for-all.dev" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "inspect-ai>=0.3.205",
+    "pydantic>=2.12.5",
+    "pydantic-ai-slim>=1.38.0",
+]
+
+[project.scripts]
+pydanticai-inspectai-shim = "pydanticai_inspectai_shim:main"
+
+[build-system]
+requires = ["uv_build>=0.11.1,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.151.12",
+    "pytest>=9.0.3",
+    "ruff>=0.15.10",
+    "ty>=0.0.29",
+]
+
+[tool.ty.src]
+# Type-check the shipped library; tests are exercised by pytest and use
+# union-narrowing patterns the checker can't follow without isinstance noise.
+include = ["src"]
